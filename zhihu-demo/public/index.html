@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>zhihu-demo · 知乎开放平台接口演示</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main>
+      <span class="brand">知乎黑客松</span>
+      <h1>接口演示</h1>
+      <p>“zhihu-demo”骨架：通过官方 zhihu-cli 调用知乎开放平台能力。</p>
+      <p style="margin-top:8px"><a href="/life-backtest.html" style="color:#1772f6;font-weight:700;text-decoration:none">▶ 人生回测流 · 动态 NPC 合成演示</a></p>
+
+      <nav class="tabs">
+        <button class="tab-button active" data-tab="hot">热榜</button>
+        <button class="tab-button" data-tab="search">搜索</button>
+        <button class="tab-button" data-tab="answer">直答</button>
+        <button class="tab-button" data-tab="contents">我的内容</button>
+        <button class="tab-button" data-tab="followees">我的关注</button>
+        <button class="tab-button" data-tab="favorites">我的收藏</button>
+        <button class="tab-button" data-tab="knowledge">知识库</button>
+      </nav>
+
+      <section id="tab-hot" class="tab active">
+        <h2>知乎热榜</h2>
+        <p>当前社区关注的热点议题（<code>hot</code>）。</p>
+        <button class="load primary" data-api="/api/hot" data-render="hot">加载热榜</button>
+        <p class="status" hidden></p>
+        <ol class="results"></ol>
+      </section>
+
+      <section id="tab-search" class="tab">
+        <h2>知乎搜索 / 全网搜索</h2>
+        <p>关键词检索知乎站内或全网内容（<code>search zhihu</code> / <code>search global</code>）。</p>
+        <form id="search-form" class="search-bar">
+          <select id="search-type">
+            <option value="global">全网</option>
+            <option value="zhihu">知乎站内</option>
+          </select>
+          <input id="search-input" name="q" type="search" placeholder="输入关键词，例如：研究生招生" autocomplete="off" />
+          <button type="submit">搜索</button>
+        </form>
+        <p class="status" hidden></p>
+        <ol class="results"></ol>
+      </section>
+
+      <section id="tab-answer" class="tab">
+        <h2>知乎直答</h2>
+        <p>基于知乎优质内容生成回答（<code>answer</code>，模型 zhida-fast-1p5）。</p>
+        <form id="answer-form" class="search-bar">
+          <input id="answer-input" type="search" placeholder="输入问题，例如：如何理解 AI Agent" autocomplete="off" />
+          <button type="submit">提问</button>
+        </form>
+        <p class="status" hidden></p>
+        <div class="answer-box" hidden></div>
+      </section>
+
+      <section id="tab-contents" class="tab">
+        <h2>我的内容</h2>
+        <p>Access Secret 所属账号的创作内容（<code>me contents</code>）。</p>
+        <button class="load primary" data-api="/api/me/contents" data-render="contents">加载</button>
+        <p class="status" hidden></p>
+        <ol class="results"></ol>
+      </section>
+
+      <section id="tab-followees" class="tab">
+        <h2>我的关注</h2>
+        <p>Access Secret 所属账号关注的用户（<code>me followees</code>）。</p>
+        <button class="load primary" data-api="/api/me/followees" data-render="followees">加载</button>
+        <p class="status" hidden></p>
+        <ol class="results"></ol>
+      </section>
+
+      <section id="tab-favorites" class="tab">
+        <h2>我的收藏</h2>
+        <p>近期收藏与收藏夹列表（<code>me favorites</code>）。</p>
+        <button class="load primary" data-api="/api/me/favorites/recent" data-render="favorites">近期收藏</button>
+        <button class="load" data-api="/api/me/favorites/lists" data-render="favlists">收藏夹列表</button>
+        <p class="status" hidden></p>
+        <ol class="results"></ol>
+      </section>
+
+      <section id="tab-knowledge" class="tab">
+        <h2>知识库</h2>
+        <p>当前账号的知识库（<code>knowledge bases</code>）。</p>
+        <button class="load primary" data-api="/api/knowledge/bases" data-render="knowledge">加载</button>
+        <p class="status" hidden></p>
+        <ol class="results"></ol>
+      </section>
+    </main>
+    <script src="/app.js" defer></script>
+  </body>
+</html>

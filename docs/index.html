@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>人生回测流 · 动态 NPC 合成演示</title>
+    <style>
+      :root { --brand: #1772f6; --text: #121212; --text2: #646464; --line: #e8e8e8; --bg: #f7f8fa; }
+      * { box-sizing: border-box; }
+      body { margin: 0; background: var(--bg); color: var(--text); font-family: "Noto Sans SC", "PingFang SC", sans-serif; line-height: 1.7; }
+      .wrap { max-width: 760px; margin: 0 auto; padding: 12vh 24px 64px; }
+      .brand { color: var(--brand); font-size: 13px; font-weight: 700; letter-spacing: .12em; }
+      h1 { font-size: clamp(32px, 6vw, 52px); letter-spacing: -.05em; margin: 12px 0 10px; }
+      .desc { color: var(--text2); font-size: 16px; margin: 0 0 28px; }
+      .card { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 22px 24px; margin-bottom: 14px; }
+      .card h2 { font-size: 17px; margin: 0 0 8px; }
+      .card p { margin: 0 0 6px; color: var(--text2); font-size: 14.5px; }
+      .btn { display: inline-block; margin-top: 8px; background: var(--brand); color: #fff; text-decoration: none; padding: 11px 22px; border-radius: 10px; font-size: 15px; font-weight: 700; }
+      .btn:hover { opacity: .9; }
+      ul { margin: 6px 0 0; padding-left: 18px; }
+      li { font-size: 14px; color: var(--text2); margin: 3px 0; }
+    </style>
+  </head>
+  <body>
+    <main class="wrap">
+      <div class="brand">知乎黑客松 2026 · 跨次元游乐场</div>
+      <h1>人生回测流</h1>
+      <p class="desc">在每个选择节点上，系统通过「检索 → 排序 → 生成」从知乎真实内容中合成"平行宇宙管理员"NPC，让用户看见"另一个宇宙里做过同样选择的人"。</p>
+
+      <div class="card">
+        <h2>🎮 动态 NPC 合成演示</h2>
+        <p>完整跑通一个节点的流水线：节点特征与检索 query → 检索召回（zhihu_search 返回结构）→ 信号排序 → 直答生成叙事（五步因果链）→ 引用溯源与合规。</p>
+        <a class="btn" href="life-backtest.html">打开演示 →</a>
+      </div>
+
+      <div class="card">
+        <h2>说明</h2>
+        <ul>
+          <li>本页面为 GitHub Pages 静态演示，使用与开放平台 <code>zhihu_search</code> 返回结构一致的模拟数据；</li>
+          <li>完整版（真实知乎接口 + 热榜/搜索/直答/我的内容等）需本地运行 Node 工程，见仓库根目录 <code>README.md</code>；</li>
+          <li>产品设计文档见 <code>人生回测流-设计.md</code>。</li>
+        </ul>
+      </div>
+    </main>
+  </body>
+</html>

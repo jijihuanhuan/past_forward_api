@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>人生回测流 · 动态 NPC 合成演示</title>
+    <link rel="stylesheet" href="life-backtest.css" />
+  </head>
+  <body>
+    <main class="lb">
+      <a class="lb-back" href="/">← 返回接口演示</a>
+      <div class="brand">知乎黑客松 · 人生回测流</div>
+      <h1>动态 NPC 合成演示</h1>
+      <p class="lb-desc">在每个选择节点上，系统通过「检索 → 排序 → 生成」从知乎真实内容中合成"平行宇宙管理员"NPC。下面用一个节点跑通完整流水线。</p>
+
+      <div class="lb-badge">
+        <span>数据源：模拟数据（字段与 <code>zhihu_search</code> 返回结构一致）</span>
+        <button id="api-note-btn" type="button">查看真实接口接入</button>
+      </div>
+      <div id="api-note" class="lb-card" hidden>
+        <p style="margin-top:0"><b>真实接口接入方式：</b></p>
+        <ul>
+          <li>在 <code>life-backtest.js</code> 的 <code>dataAdapter</code> 中，把 <code>retrieve()</code> 换成对 <code>/api/search?q=&amp;type=zhihu</code> 的调用（zhihu-demo 已封装该接口，走官方 zhihu-cli → 开放平台 zhihu_search）；</li>
+          <li>返回字段与当前模拟数据一一对应：<code>Title / ContentText / AuthorName / Url / PublishTime / RelevanceScore / AuthorityLevel / LikeCount / CommentCount / CommentInfoList</code>；</li>
+          <li>排序、去重、生成提示词、引用溯源等下游逻辑无需改动；</li>
+          <li>接入前需配置 Access Secret（当前 CLI <code>auth.configured=false</code>），并按节点预检索 + 结果缓存控制配额。</li>
+        </ul>
+      </div>
+
+      <section class="lb-step">
+        <h2><span class="step-no">①</span> 选择节点</h2>
+        <div id="node-chips" class="lb-chips"></div>
+      </section>
+
+      <section class="lb-step">
+        <h2><span class="step-no">②</span> 节点特征与检索 query</h2>
+        <div id="step-1" class="lb-card"></div>
+      </section>
+
+      <section class="lb-step">
+        <h2><span class="step-no">③</span> 检索召回（zhihu_search 返回结构）</h2>
+        <div id="step-2"></div>
+      </section>
+
+      <section class="lb-step">
+        <h2><span class="step-no">④</span> 信号排序 → 聚焦 4 个 NPC</h2>
+        <div id="step-3" class="lb-card"></div>
+      </section>
+
+      <section class="lb-step">
+        <h2><span class="step-no">⑤</span> 直答生成叙事（五步因果链）</h2>
+        <div id="step-4"></div>
+      </section>
+
+      <section class="lb-step">
+        <h2><span class="step-no">⑥</span> 引用溯源与合规</h2>
+        <div id="step-5" class="lb-card"></div>
+      </section>
+    </main>
+    <script src="life-backtest.js"></script>
+  </body>
+</html>
